@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunwoo Whang</title>
+<meta name="description" content="Sunwoo Whang studies computer science and finance at Penn. Work in finance, engineering, research and writing.">
+<meta property="og:title" content="Sunwoo Whang">
+<meta property="og:description" content="Finance, engineering, research and writing.">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#17191c; --soft:#5a6068; --line:#d5d8dc; --blue:#0d4a8f; --night:#0a0d14;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --gutter:max(5vw,18px);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.6 var(--serif);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+p{text-wrap:pretty}
+p+p{margin-top:1em}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+section:focus{outline:none}
+figcaption,.meta{font:400 16px/1.45 var(--sans);color:var(--soft)}
+figcaption{margin-top:8px}
+.in{max-width:1080px;margin-inline:auto}
+
+header{padding:0 var(--gutter);border-bottom:1px solid var(--line)}
+header .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 30px;font:400 18px/1 var(--sans)}
+header a{display:inline-flex;align-items:center;min-height:60px;color:var(--ink);text-decoration:none}
+header .me{font:600 21px/1 var(--serif);margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:0 28px}
+header nav a:hover{color:var(--blue)}
+header nav a[aria-current]{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
+
+/* Each tab is a section; the script shows one at a time. Without it, all of them show. */
+.js main>section{display:none}
+.js main>section.show{display:block}
+.page{padding:clamp(40px,6vw,76px) var(--gutter) clamp(56px,8vw,100px)}
+.page h1{font-size:clamp(34px,4.4vw,48px)}
+.opening{max-width:37em;margin-top:18px;font-size:21px;line-height:1.5}
+
+.hero{position:relative;overflow:hidden;background:var(--night);color:#f2f3f5;padding:0 var(--gutter)}
+.hero .in{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:min(74svh,680px);padding-block:56px}
+.hero h1{font-size:clamp(46px,7vw,84px);line-height:1;letter-spacing:-.025em}
+.hero p{max-width:23em;margin-top:24px;font-size:clamp(20px,2vw,23px);line-height:1.5;color:#d3d7dd}
+#space{position:absolute;inset:0;width:100%;height:100%}
+#nebula{position:absolute;right:-3vw;top:50%;width:min(52vw,680px);aspect-ratio:1;transform:translateY(-50%)}
+
+.portrait{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+.bio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:start}
+
+.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(28px,5vw,64px);margin-top:clamp(40px,5vw,60px);padding-top:26px;border-top:1px solid var(--ink)}
+.work h2{font-size:27px}
+.work .meta{margin-top:10px}
+.work>figure,.work>.wide{grid-column:1/-1;margin-top:16px}
+.row{display:flex;gap:18px}
+
+
+.work h3{font-size:20px}
+.work p+h3{margin-top:28px}
+.work h3+p{margin-top:6px}
+.mid{margin:24px 0 28px;max-width:540px}
+.bars{display:grid;gap:9px;margin:16px 0 12px;font:400 17px/1.3 var(--sans)}
+.bars>div{display:grid;grid-template-columns:15em minmax(0,1fr) 3.4em;gap:14px;align-items:center}
+.bars u{display:block;height:20px;min-width:2px;background:#aab1b9}
+.bars b{font-weight:400}
+.bars .key{font-weight:600}.bars .key b{font-weight:600}.bars .key u{background:var(--blue)}
+.kelly{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(28px,5vw,64px);font-family:var(--sans)}
+.kelly label{display:flex;justify-content:space-between;font-size:17px}
+.kelly output{font-weight:600}
+.kelly input{width:100%;height:44px;margin:0 0 8px;accent-color:var(--blue)}
+.kelly p{font-size:17px;line-height:1.5}
+.kelly svg{display:block;width:100%;height:270px;overflow:visible}
+.kelly text{font:400 15px var(--sans);fill:var(--soft)}
+
+.list{margin-top:36px}
+.list>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px clamp(28px,5vw,64px);padding:18px 0;border-top:1px solid var(--line)}
+.list h3{font-size:20px}
+.list dt{font:400 17px/1.7 var(--sans);color:var(--soft)}
+.list .key{font-size:24px;line-height:1.3;font-weight:600;color:var(--blue)}
+.sec{font-size:27px;margin-top:56px}
+.sec+.list{margin-top:18px}
+
+footer{padding:28px var(--gutter) 40px;border-top:1px solid var(--line);font:400 17px/1.5 var(--sans)}
+main:has(#tab-contact.show)+footer{display:none} /* the Contact page already lists these links */
+footer .in{display:flex;flex-wrap:wrap;gap:4px 28px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:760px){
+  body{font-size:18px}
+  header .me{width:100%;min-height:50px}
+  header nav{gap:0 20px}
+  header nav a{min-height:44px;font-size:17px}
+  .hero .in{justify-content:flex-end;min-height:0;padding-top:56vw}
+  #nebula{width:92vw;top:-12vw;right:-22vw;transform:none}
+  .bio,.work,.kelly,.list>div{grid-template-columns:minmax(0,1fr)}
+  .row{flex-direction:column}
+  .bars>div{grid-template-columns:minmax(0,1fr) 3.4em;gap:2px 12px}
+  .bars span{grid-column:1/-1}
+  .row figure{flex:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="me" href="#about">Sunwoo Whang</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#finance">Finance</a>
+      <a href="#engineering">Engineering</a>
+      <a href="#research">Research &amp; writing</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="about" tabindex="-1" aria-label="About">
+  <div class="hero">
+    <canvas id="space" aria-hidden="true"></canvas>
+    <canvas id="nebula" aria-hidden="true"></canvas>
+    <div class="in">
+      <h1>Sunwoo Whang</h1>
+      <p>I study computer science and finance at Penn. I work on credit and markets, and I build robots and software.</p>
+    </div>
+  </div>
+  <div class="page">
+    <div class="in bio">
+      <div>
+        <p>I’m a freshman in the Jerome Fisher Program in Management and Technology, which means I split my time between Penn’s engineering school and Wharton. I went to school in Hong Kong before moving to Philadelphia.</p>
+        <p>On the <a href="#finance">finance side</a>, I’ve worked on what happens to a company’s lenders when it can’t pay them back, how new bonds are priced, and how well prediction markets judge uncertain events.</p>
+        <p>The engineering side started with <a href="#engineering">LunarDock</a>, a robot for assembling Moon bases, and continued with software that marks students’ math. In between I spent a summer <a href="#research">measuring dying stars</a> at the University of Hong Kong.</p>
+        <p>I also ski, play chess, poker and guitar, cook, fold origami, and have a second-degree black belt in taekwondo.</p>
+      </div>
+      <img class="portrait" src="images/sunwoo-whang.jpg" width="1000" height="1500" alt="Portrait of Sunwoo Whang in a dark suit and blue tie">
+    </div>
+  </div>
+</section>
+
+<section class="page" id="finance" tabindex="-1" aria-label="Finance">
+  <div class="in">
+    <h1>Finance</h1>
+    <p class="opening">Credit and restructuring, bond pricing, investing and prediction markets.</p>
+
+    <article class="work">
+      <div><h2>Inside a $2.85 billion bankruptcy</h2><p class="meta">United Site Services case study<br>WUFC Capital Advisory with Baird, fall 2026<br>Team of eight</p></div>
+      <div>
+        <p>United Site Services is the largest portable toilet company in the US. When rates rose and construction slowed, its cash interest climbed to about $245 million a year while earnings fell to $148 million.</p>
+        <p>We traced what happened next. In 2024 its lenders put in $300 million of new cash through a “double dip”, a structure that gives them two claims on the same collateral. It bought 13 months. Leverage kept rising, from 16.0x to 19.2x, and the company filed for Chapter 11 in December 2025. It came out 64 days later with about $2.4 billion less debt, at roughly 3.5x.</p>
+        <p>What stands out is the holdout. CastleKnight refused the 2024 exchange, kept its old loan, and settled for about 53 cents on the dollar. We presented the case to Baird’s Head of U.S. Debt Advisory.</p>
+      </div>
+      <figure>
+        <h3>What each group of creditors recovered</h3>
+        <div class="bars">
+          <div><span>Asset-based loan</span><i><u style="width:100%"></u></i><b>100%</b></div>
+          <div><span>First-out loans and notes</span><i><u style="width:100%"></u></i><b>100%</b></div>
+          <div class=key><span>Legacy term loan (held out)</span><i><u style="width:53%"></u></i><b>53%</b></div>
+          <div><span>Second-out loan (exchanged)</span><i><u style="width:21.5%"></u></i><b>21.5%</b></div>
+          <div><span>Unsecured debt</span><i><u style="width:0.3%"></u></i><b>0.3%</b></div>
+          <div><span>Trade suppliers</span><i><u style="width:100%"></u></i><b>100%</b></div>
+        </div>
+        <figcaption>Share of claim recovered under the confirmed plan. The second-out figure is the stated recovery on the secured claim, before the value of rights-offering participation. Exit leverage uses forecast 2026 EBITDA.</figcaption>
+      </figure>
+    </article>
+
+    <article class="work">
+      <div><h2>Pricing a US$600 million bond</h2><p class="meta">Shinhan Securities Asia, Hong Kong<br>Summer analyst, June to July 2026</p></div>
+      <div>
+        <p>A new bond is priced against bonds that already trade. I wrote a Python tool that compared 16 similar US dollar issues on spread, tenor and size, and the team used it to benchmark pricing on a US$600 million senior unsecured deal.</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>Running a $500,000 portfolio</h2><p class="meta">Wharton Global High School Investment Competition<br>Team leader, Pink Dolphins, 2025<br>Simulated portfolio</p></div>
+      <div>
+        <p>I led a team of five managing a simulated portfolio for a charitable client who needed it to reach $1.5 million in ten years. We estimated that would take about 12.7% a year, so before picking a single stock we ran Monte Carlo simulations to see which mixes of return and volatility could get there.</p>
+        <figure class="mid">
+          <img loading="lazy" src="images/monte-carlo.jpg" width="1200" height="1004" alt="Three-dimensional surface of the chance of reaching the goal against growth rate and standard deviation, with market indices marked. NASDAQ sits highest, then the S&amp;P 500; bonds and Treasury bills are near zero.">
+          <figcaption>Our simulated chance of reaching $1.5 million, by growth rate and volatility. From the team report.</figcaption>
+        </figure>
+        <p>We screened stocks against their industry averages, scored the survivors, and cut the list to 70. From there we used a nine-test index of our own, modeled on the Piotroski F-score, to judge how disruptive each company was. Two people covered every stock: one argued to buy, the other to sell, and the rest of the team voted.</p>
+        <p>I was twice a semi-finalist in the competition, in the top 50 of more than 2,300.</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>Prediction markets</h2><p class="meta">FranklinDAO / Penn Blockchain<br>October 2026 to present</p></div>
+      <div>
+        <p>A contract on Kalshi pays $1 if an event happens and nothing if it doesn’t, so its price can be read as a probability. I’m researching how good those probabilities are: whether events priced at 30 cents happen about 30% of the time, where prices are inefficient, and how much liquidity there is to trade against.</p>
+        <p>The work is grant-funded and runs alongside a second project on the economics of DeFi protocols.</p>
+      </div>
+      <div class="wide kelly">
+        <div>
+          <label for="price">Market price <output id="priceOut" for="price"></output></label>
+          <input id="price" type="range" min="2" max="98" value="40">
+          <label for="prob">Your estimate <output id="probOut" for="prob"></output></label>
+          <input id="prob" type="range" min="2" max="98" value="50">
+          <p id="verdict" aria-live="polite"></p>
+        </div>
+        <figure>
+          <svg id="growth" role="img" aria-label="Expected growth of a bankroll against the share of it staked on each bet"></svg>
+          <figcaption>Being right about the price isn’t enough. Stake more than the Kelly share and growth falls; stake about twice as much and it’s gone. Before fees, and only as good as your estimate.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>Teaching investing</h2><p class="meta">Island School Investment and Finance Society<br>Founder and president, August 2023 to May 2025</p></div>
+      <div>
+        <p>I started my school’s finance society and coached more than 200 students, from P/E ratios to full stock pitches. I also mentored teams for five business contests and ran market outlook sessions with guest speakers from HSBC.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="page" id="engineering" tabindex="-1" aria-label="Engineering">
+  <div class="in">
+    <h1>Engineering</h1>
+
+    <article class="work">
+      <div><h2>LunarDock</h2><p class="meta">Project lead, May 2024 to May 2026<br><a href="https://lunardock.org">lunardock.org</a></p></div>
+      <div>
+        <p>Spacecraft dock with space stations all the time, but nobody has joined habitat modules on the surface of the Moon without a crew. I led a project to prototype a robot that finds pre-built modules, drives to them and docks them together.</p>
+        <p>I designed the mechanics in SolidWorks, built the electronics around Arduino, and wrote the operating system in C++ and Python. Navigation uses OpenCV and convolutional neural networks. I raised HK$11,000 from my school for materials and took the design to former NASA engineers and HKAGE professors for feedback.</p>
+      </div>
+      <figure>
+        <img src="https://lunardock.org/assets/module-design-perspective-DngN7293.png" width="1920" height="1097" alt="CAD model of a cylindrical lunar habitat module on six wheels, with stabilizer legs, a docking arm and a dish antenna">
+        <figcaption>The habitat module, 9.03 m long.</figcaption>
+      </figure>
+      <div class="wide row">
+        <figure style="flex:1.659"><img loading="lazy" src="https://lunardock.org/assets/module-design-diagram-gG3rc5vR.png" width="1920" height="1157" alt="Engineering drawing with four orthographic views and one isometric view of a box-shaped assembly"><figcaption>Engineering drawing.</figcaption></figure>
+        <figure style="flex:1.736"><img loading="lazy" src="https://lunardock.org/assets/lunar-assembly-diagram-DB53Vr4A.jpg" width="1024" height="590" alt="Four stages of assembly, from scattered modules to a finished outpost with solar arrays"><figcaption>Concept render of the assembly sequence.</figcaption></figure>
+        <figure style="flex:1.176"><img loading="lazy" src="https://lunardock.org/assets/working-on-robot-2-D5uqR5ZA.png" width="896" height="762" alt="Sunwoo at a desk with a laptop, an Arduino, a breadboard and an ultrasonic sensor"><figcaption>Testing the electronics.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>Making metal foam in orbit</h2><p class="meta">HKUST Space Payload Challenge, 2025<br>Team leader, runner-up and silver medal</p></div>
+      <div>
+        <p>Metal foam is metal full of gas bubbles: light, stiff and useful for spacecraft. On Earth, gravity drains the molten metal and the bubbles merge, so the foam comes out uneven. I led a team of four designing an experiment to make it on China’s Tiangong space station instead.</p>
+        <p>Our module would fit the station’s materials furnace. It melts an aluminum alloy at 700°C and injects argon through nozzles less than a millimeter wide, then cools the foam slowly so the structure holds. We planned the tests, the analysis back on Earth, the risks and a budget of about HK$2.7 million. The proposal placed second out of about 200 teams.</p>
+      </div>
+      <div class="wide row">
+        <figure style="flex:1.048"><img loading="lazy" src="images/foam-module.jpg" width="1000" height="954" alt="CAD render of a cube-shaped module with control electronics above an open chamber and a gas injection nozzle"><figcaption>The module. Gas is injected from above into a row of molds.</figcaption></figure>
+        <figure style="flex:1.379"><img loading="lazy" src="images/foam-drawing.jpg" width="1500" height="1088" alt="Dimensioned technical drawing of the module from several angles"><figcaption>Technical drawing by my teammate Teddy Liu. The module is 50 cm tall.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>Math practice that adapts</h2><p class="meta">Interleaf Technologies, <a href="https://www.interleaf.io">interleaf.io</a><br>Data science intern, March 2023 to April 2026</p></div>
+      <div>
+        <p>I built two tools that work as a loop. The first writes math worksheets around what a student got wrong before, what they’re aiming for and how they learn. It’s written in Python on top of OpenAI’s models, and about 800 students have used it.</p>
+        <p>The second marks the work. It reads students’ answers with optical character recognition and grades them with a language model, with 93% accuracy.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="page" id="research" tabindex="-1" aria-label="Research and writing">
+  <div class="in">
+    <h1>Research and writing</h1>
+
+    <article class="work">
+      <div><h2>Electron density in planetary nebulae</h2><p class="meta">First author, with Prof. Quentin Parker<br>Laboratory for Space Research, University of Hong Kong<br>June to August 2025</p></div>
+      <div>
+        <p>When a star like the Sun dies it throws off a shell of glowing gas, called a planetary nebula. I wanted to know how dense that gas is, and what the density says about the star. I worked from the HASH database, which covers more than 3,000 nebulae, and from spectra taken by ESO’s Very Large Telescope.</p>
+        <p>Sulfur gives the answer. It glows at two wavelengths very close together, 6716 and 6731 ångströms, and the ratio between them depends on how tightly packed the electrons are. I wrote Python code using AstroPy and PyNeb to fit each line, throw out weak signals and solve for the density.</p>
+      </div>
+      <div class="wide row">
+        <figure style="flex:1.129"><img loading="lazy" src="images/nebula-line-fit.jpg" width="1200" height="1063" alt="A spectrum with two overlapping peaks and a fitted curve for each sulfur line"><figcaption>Two sulfur lines blurred into each other, and my fit separating them.</figcaption></figure>
+        <figure style="flex:1.651"><img loading="lazy" src="images/nebula-density-radius.jpg" width="1400" height="848" alt="Scatter plot of electron density falling as nebula radius grows, with a fitted power law and R squared of 0.608"><figcaption>Smaller nebulae are denser. The fitted curve has an R² of 0.608.</figcaption></figure>
+      </div>
+      <div></div>
+      <div>
+        <h3>What went wrong</h3>
+        <p>I tested the code on 30 nebulae with published densities. Results from the Very Large Telescope mostly followed the published values, but the HASH spectra didn’t: at their lower resolution the two lines blur together. I added a step to separate them, which helped but didn’t fix everything. Two of the strangest results came from lines that had shifted away from their expected wavelengths, probably through the Doppler effect. Correcting for that brought one density down from 7,600 to 4,000 per cubic centimeter.</p>
+        <h3>What I found</h3>
+        <p>Compact nebulae tend to be denser, which fits the idea that they’re younger and haven’t spread out yet. Denser nebulae also tend to shine brighter in hydrogen light, though that link is weaker. The nebulae that break the pattern may have had an unusual history of losing mass.</p>
+        <p>The paper won first prize of 32 at the HKU Research Jamboree, where I was the only high school student to receive an award.</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>What makes a heatsink efficient</h2><p class="meta">Pioneer Research Institute<br>With Prof. Andy Haas, New York University</p></div>
+      <div>
+        <p>A CPU heatsink is a problem in moving heat from metal to air. I wrote finite difference simulations to test four physical factors that affect how well one works, and to find the best settings for them.</p>
+        <p>I couldn’t solve the heat equation by hand when I started, so I worked through MIT’s multivariable calculus lectures alongside the project. The 24-page paper earned an A+ and was nominated for the Pioneer Research Journal, as 5.8% of papers are.</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>How opinions split</h2><p class="meta">Independent research<br>Led a team of three</p></div>
+      <div>
+        <p>We wanted to know how a group of people drifts into opposing camps, and whether it can drift back. We adapted the Kuramoto model, which was built to describe how things fall into step with each other, and ran it on seven kinds of social network.</p>
+        <p>Some splits don’t reverse even when the conditions that caused them do. We introduced the idea of “polarization anchors” to explain why, and suggested policies that could keep polarization down.</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div><h2>Patterns in heated oil</h2><p class="meta">Hong Kong Young Physicists’ Tournament<br>Captain, silver medal, 2025<br><a href="https://island.esf.edu.hk/parent/communications/is_news/20260224/">Mentor to two teams, 2026</a></p></div>
+      <div>
+        <p>Heat a thin layer of oil gently from below and it organizes itself into cells, with hot fluid rising in the middle of each one and cooler fluid sinking at the edges. This is Rayleigh-Bénard convection. My team of five asked what decides how many cells appear.</p>
+        <p>We mixed charcoal dust into silicone oil so the flow would show, heated it in steps from 74 to 150°C, and counted. More heat gave more cells, quickly at first and then leveling off. Depth mattered too: the count rose and then fell again as the oil got deeper. We compared the trends with a two-dimensional simulation.</p>
+        <p>Counting was the weak point. The edges of a cell are a judgment call, so we repeated the temperature runs three times.</p>
+        <p>The next year I mentored both of my school’s teams. One won gold and the other silver.</p>
+      </div>
+      <div class="wide row">
+        <figure style="flex:1.863"><img loading="lazy" src="images/convection-cells.jpg" width="1200" height="644" alt="A beaker of dark oil whose surface has divided into rounded cells"><figcaption>Convection cells in our beaker.</figcaption></figure>
+        <figure style="flex:2.048"><img loading="lazy" src="images/convection-simulation.jpg" width="1200" height="586" alt="Simulated temperature field with three hot plumes rising and arrows showing the flow"><figcaption>Simulated flow, run with open-source code. Yellow is hottest.</figcaption></figure>
+        <figure style="flex:1.678"><img loading="lazy" src="images/convection-chart.jpg" width="1200" height="715" alt="Number of cells against temperature, rising steeply from 75 to 100 degrees and then leveling off near 23"><figcaption>Cells counted at each temperature.</figcaption></figure>
+      </div>
+    </article>
+
+    <!-- To add a piece of writing, copy one <div> below: the date or venue goes in <dt>, and the title, link and a sentence go in <dd>. -->
+    <h2 class="sec">Writing</h2>
+    <dl class="list">
+      <div><dt>Shinhan Securities Asia, 2026</dt><dd><h3>Real-world asset tokenization: from bricks to bits</h3><p>Putting bonds and funds on a blockchain is mostly an upgrade to financial plumbing, and it doesn’t create liquidity by itself. I argue that the settlement layer matters first, compare regulation across six markets, and suggest banks start with money market funds and short-term bonds. Presented to the Hong Kong office.</p></dd></div>
+      <div><dt>LunarDock</dt><dd><h3><a href="https://lunardock.org/research-plan">Autonomous assembly of a lunar exploration outpost</a></h3><p>The research plan: why assembly is the missing step in lunar base design, and how to prototype it.</p></dd></div>
+      <div><dt>John Locke Institute Global Essay Prize, 2025<br>High Commendation (about 3% of entries)</dt><dd><h3>Is the hope of profit better than the alternative?</h3><p>An economics essay on whether businesses run for profit behave better than ones owned by charities or governments. I argue that they do more good on balance, but only when government steps in to redirect the profit motive where it fails. Hong Kong, where I went to school, is the main example on both sides: decades of fast growth, and some of the world’s widest inequality.</p></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="page" id="experience" tabindex="-1" aria-label="Experience">
+  <div class="in">
+    <h1>Experience</h1>
+    <dl class="list">
+      <div><dt>Oct 2026 to present</dt><dd><h3>FranklinDAO / Penn Blockchain</h3><p>Research and development team</p></dd></div>
+      <div><dt>Oct 2026 to present</dt><dd><h3>WUDIG / WUFC</h3><p>Credit investment and capital advisory team</p></dd></div>
+      <div><dt>Jun to Jul 2026</dt><dd><h3>Shinhan Securities Asia</h3><p>Summer analyst</p></dd></div>
+      <div><dt>May 2024 to May 2026</dt><dd><h3>LunarDock</h3><p>Project lead</p></dd></div>
+      <div><dt>Mar 2023 to Apr 2026</dt><dd><h3>Interleaf Technologies</h3><p>Data science intern. Also worked on the website and helped pitch for HK$1 million through the HKSTP startup accelerator.</p></dd></div>
+      <div><dt>Jun to Aug 2025</dt><dd><h3>Laboratory for Space Research, HKU</h3><p>Research assistant</p></dd></div>
+      <div><dt>Aug 2023 to May 2025</dt><dd><h3>Island School Investment and Finance Society</h3><p>Founder and president</p></dd></div>
+    </dl>
+
+    <h2 class="sec">Education</h2>
+    <dl class="list">
+      <div><dt>Class of 2030</dt><dd><h3>University of Pennsylvania</h3><p>BSE in Computer Science and BS in Economics (Finance), Jerome Fisher Program in Management and Technology.</p></dd></div>
+      <div><dt>2019 to 2026</dt><dd><h3>ESF Island School, Hong Kong</h3><p>IB 45/45, with Higher Level physics, math and economics. SAT 1570 (Math 800, Reading 770).</p></dd></div>
+    </dl>
+
+    <h2 class="sec">Awards</h2>
+    <dl class="list">
+      <div><dt class="key">$150,000</dt><dd><h3>HKSES Scholar</h3><p>Scholarship for my studies at Penn.</p></dd></div>
+      <div><dt>First of 32</dt><dd><h3>HKU Research Jamboree</h3><p>For my paper on planetary nebulae. I was the only high school student to receive an award.</p></dd></div>
+      <div><dt>Second of about 200</dt><dd><h3>HKUST Space Payload Challenge</h3><p>Team leader. Runner-up and silver medal.</p></dd></div>
+      <div><dt>Top 50 of 2,300+</dt><dd><h3>Wharton Global High School Investment Competition</h3><p>Team leader. Semi-finalist, twice.</p></dd></div>
+      <div><dt>Top 100 of 6,000+</dt><dd><h3>Blue Ocean Competition</h3><p>Team leader. Business pitch competition, 2024/25.</p></dd></div>
+      <div><dt>About 3% of entries</dt><dd><h3>John Locke Institute Global Essay Prize</h3><p>High Commendation in economics.</p></dd></div>
+      <div><dt>Silver medal</dt><dd><h3>Hong Kong Young Physicists’ Tournament</h3><p>Team captain.</p></dd></div>
+      <div><dt>Distinction</dt><dd><h3>World Economics Cup</h3><p>2025.</p></dd></div>
+      <div><dt>One of 176</dt><dd><h3>Dai Evans STEM Award</h3><p>Island School, Hong Kong.</p></dd></div>
+      <div><dt>School award</dt><dd><h3>ESF Chairman’s Award</h3><p>For academic excellence.</p></dd></div>
+    </dl>
+
+    <h2 class="sec">Skills</h2>
+    <dl class="list">
+      <div><dt>Programming</dt><dd>Python, OCaml, Java, C++, OpenCV, neural networks, LLM APIs</dd></div>
+      <div><dt>Hardware</dt><dd>SolidWorks, Arduino, robotics, integrated circuits</dd></div>
+      <div><dt>Languages</dt><dd>English and Korean (fluent), German and Mandarin (intermediate)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="page" id="contact" tabindex="-1" aria-label="Contact">
+  <div class="in">
+    <h1>Contact</h1>
+    <p class="opening">I’m happy to talk about finance, engineering or research. Email is the best way to reach me.</p>
+    <dl class="list">
+      <div><dt>Email</dt><dd><a href="mailto:swwhang@wharton.upenn.edu">swwhang@wharton.upenn.edu</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sunwoowhang">linkedin.com/in/sunwoowhang</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/sunwoowhang">github.com/sunwoowhang</a></dd></div>
+      <div><dt>Based in</dt><dd>Philadelphia</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <a href="mailto:swwhang@wharton.upenn.edu">swwhang@wharton.upenn.edu</a>
+    <a href="https://www.linkedin.com/in/sunwoowhang">LinkedIn</a>
+    <a href="https://github.com/sunwoowhang">GitHub</a>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // ---- Tabs: the address decides which section shows, so every tab can be linked to.
+  const pages = [...document.querySelectorAll('main>section')], tabs = [...document.querySelectorAll('header nav a')];
+  // Rename the ids so the browser doesn't also jump to them; every tab opens at its top.
+  for (const p of pages) { p.dataset.tab = p.id; p.id = 'tab-' + p.id; }
+  history.scrollRestoration = 'manual';
+  const show = moved => {
+    const page = pages.find(p => '#' + p.dataset.tab === location.hash) || pages[0];
+    for (const p of pages) p.classList.toggle('show', p === page);
+    for (const a of tabs) a.hash === '#' + page.dataset.tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    document.title = page === pages[0] ? 'Sunwoo Whang' : page.getAttribute('aria-label') + ' | Sunwoo Whang';
+    if (moved) page.focus({preventScroll: true});
+    scrollTo(0, 0);
+    if (page.dataset.tab === 'finance') kelly();
+  };
+
+  // ---- Kelly chart: expected log growth of a bankroll for a contract paying $1.
+  const kelly = () => {
+    const price = +$('price').value / 100, prob = +$('prob').value / 100;
+    $('priceOut').textContent = Math.round(price * 100) + '¢';
+    $('probOut').textContent = Math.round(prob * 100) + '%';
+    const yes = prob >= price, win = yes ? prob : 1 - prob, cost = yes ? price : 1 - price;
+    const edge = win - cost, best = edge / (1 - cost), none = edge < .005;
+    $('verdict').textContent = none ? 'You agree with the market, so there’s no bet to make.'
+      : `Buy ${yes ? 'yes' : 'no'} at ${Math.round(cost * 100)}¢. The expected profit is ${Math.round(edge * 100)}¢ a contract, and the Kelly stake is ${(best * 100).toFixed(best < .1 ? 1 : 0)}% of your bankroll.`;
+    const svg = $('growth'), w = svg.clientWidth, h = 270, L = 4, B = 34, T = 34;
+    if (!w) return;
+    const grow = f => win * Math.log(1 + f * (1 - cost) / cost) + (1 - win) * Math.log(1 - f);
+    const max = none ? .2 : Math.min(.995, best * 2.7), top = none ? .02 : grow(best), low = -top * .9;
+    const X = f => L + f / max * (w - L * 2), Y = g => T + (top - g) / (top - low) * (h - T - B);
+    let d = '';
+    for (let i = 0; i <= 160; i++) {
+      const f = max * i / 160, g = grow(f);
+      if (g < low) break;
+      d += (i ? 'L' : 'M') + X(f).toFixed(1) + ' ' + Y(g).toFixed(1);
+    }
+    const near = X(best) > w - 110;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML = `<line x1="${L}" x2="${w - L}" y1="${Y(0)}" y2="${Y(0)}" stroke="#17191c"/>
+      <path d="${d}" fill="none" stroke="#0d4a8f" stroke-width="2.5"/>
+      ${none ? '' : `<line x1="${X(best)}" x2="${X(best)}" y1="${Y(top)}" y2="${Y(0)}" stroke="#0d4a8f" stroke-dasharray="3 4"/>
+      <circle cx="${X(best)}" cy="${Y(top)}" r="5" fill="#0d4a8f"/>
+      <text x="${X(best)}" y="${Y(top) - 14}" text-anchor="${near ? 'end' : 'middle'}">Kelly stake, ${(best * 100).toFixed(best < .1 ? 1 : 0)}%</text>`}
+      <text x="${L}" y="${Y(0) + 20}">${none ? 'No growth at any stake' : 'Above this line, your bankroll grows'}</text>
+      <text x="${L}" y="${h - 6}">Stake nothing</text>
+      <text x="${w - L}" y="${h - 6}" text-anchor="end">Stake ${Math.round(max * 100)}%</text>`;
+  };
+  $('price').addEventListener('input', kelly);
+  $('prob').addEventListener('input', kelly);
+  addEventListener('resize', kelly);
+
+  // ---- Night sky: stars that link to the cursor, and a particle nebula that parts around it.
+  const sky = $('space'), neb = $('nebula'), s = sky.getContext('2d'), n = neb.getContext('2d');
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+  const stars = Array.from({length: innerWidth < 760 ? 40 : 75}, () => ({x: Math.random(), y: Math.random(), r: .5 + Math.random(), v: .2 + Math.random()}));
+  // Teal oxygen fills the inner shell; red hydrogen lies outside it.
+  const dust = Array.from({length: 3400}, (_, i) => {
+    const outer = i % 5 < 2, a = Math.random() * 6.283;
+    return {a, ox: 0, oy: 0, d: outer ? .76 + gauss() * .2 : .52 + gauss() * .2, r: .6 + Math.random() * .9,
+      c: outer ? '#ff7467' : i % 5 < 4 ? '#3fdcc0' : '#4fb0ff', o: .15 + Math.random() * .45};
+  });
+  const cur = {x: 0, y: 0, tx: 0, ty: 0, pull: 0, on: false};
+  const track = e => {
+    if (!cur.on && cur.pull < .05) { cur.x = e.clientX; cur.y = e.clientY; }
+    cur.tx = e.clientX; cur.ty = e.clientY; cur.on = true;
+  };
+  const release = () => { cur.on = false; };
+  addEventListener('pointermove', track, {passive: true});
+  addEventListener('pointerdown', track, {passive: true});
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') release(); });
+  addEventListener('pointercancel', release);
+  document.documentElement.addEventListener('pointerleave', release);
+  addEventListener('blur', release);
+
+  const fit = (c, g) => {
+    const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+    return [w, h];
+  };
+  const dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); };
+  const link = (x, y, u, v, o) => { s.globalAlpha = o; s.beginPath(); s.moveTo(x, y); s.lineTo(u, v); s.stroke(); };
+  let lean = 0, tip = 0, before = 0;
+  const draw = t => {
+    const dt = Math.min(Math.max(t - before, 0), 50); before = t;
+    const area = sky.getBoundingClientRect();
+    if (!area.width || area.bottom < 0) return; // another tab is open, or the sky has scrolled away
+    const ease = ms => 1 - Math.exp(-dt / ms);
+    cur.x += (cur.tx - cur.x) * ease(60); cur.y += (cur.ty - cur.y) * ease(60);
+    const over = cur.on && cur.ty > area.top && cur.ty < area.bottom;
+    cur.pull += ((over ? 1 : 0) - cur.pull) * ease(180);
+
+    const [w, h] = fit(sky, s), sx = cur.x - area.left, sy = cur.y - area.top, reach = 180;
+    const p = stars.map(q => {
+      const x = ((q.x + t * q.v * 4e-6) % 1) * w, y = q.y * h, dx = sx - x, dy = sy - y;
+      const f = cur.pull * .28 * Math.max(0, 1 - Math.hypot(dx, dy) / reach);
+      return [x + dx * f, y + dy * f, q.r + f * 3];
+    });
+    s.fillStyle = '#c3cede'; s.globalAlpha = .6; for (const q of p) dot(s, ...q);
+    // The sky is plain stars until the cursor joins the nearest ones into a constellation.
+    s.strokeStyle = '#9fb4cf'; s.lineWidth = 1;
+    const close = p.map(q => [q, Math.hypot(q[0] - sx, q[1] - sy)]).filter(q => q[1] < reach);
+    if (cur.pull > .01) close.forEach(([a, da], i) => {
+      link(a[0], a[1], sx, sy, .5 * cur.pull * (1 - da / reach));
+      for (const [b, db] of close.slice(i + 1)) if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 120) link(a[0], a[1], b[0], b[1], .35 * cur.pull * (1 - Math.max(da, db) / reach));
+    });
+
+    const [m] = fit(neb, n), box = neb.getBoundingClientRect();
+    lean += (cur.pull * (sx / w * 2 - 1) - lean) * ease(260);
+    tip += (cur.pull * (sy / h * 2 - 1) - tip) * ease(260);
+    const R = m * .46, tilt = -.5 + lean * .12, squash = .74 - tip * .08, c = Math.cos(tilt), z = Math.sin(tilt);
+    const mx = cur.x - box.left, my = cur.y - box.top, hole = m * .12, cx = m / 2 + lean * 12, cy = m / 2 + tip * 12, k = ease(130);
+    for (const q of dust) {
+      const a = q.a + t * 2.5e-5, u = Math.cos(a) * q.d * R, v = Math.sin(a) * q.d * R * squash;
+      const x = cx + u * c - v * z, y = cy + u * z + v * c, dx = x - mx, dy = y - my, d = Math.hypot(dx, dy) || 1;
+      const f = d < hole ? cur.pull * (1 - d / hole) * hole * .5 : 0;
+      q.ox += (dx / d * f - q.ox) * k; q.oy += (dy / d * f - q.oy) * k;
+      n.globalAlpha = q.o; n.fillStyle = q.c;
+      n.fillRect(x + q.ox, y + q.oy, q.r, q.r);
+    }
+    n.globalAlpha = .7; n.fillStyle = '#fff'; dot(n, cx, cy, 2);
+  };
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  let last = -100;
+  const loop = t => { if (t - last > 14) { last = t; draw(t); } if (!still.matches) requestAnimationFrame(loop); };
+
+  addEventListener('hashchange', () => { show(true); draw(last); });
+  show(false);
+  draw(0);
+  requestAnimationFrame(loop);
+  addEventListener('resize', () => draw(last));
+  still.addEventListener('change', () => requestAnimationFrame(loop));
+}
+</script>
+</body>
+</html>
