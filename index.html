@@ -59,6 +59,8 @@ header nav a[aria-current]{color:var(--blue);box-shadow:inset 0 -3px var(--blue)
 #nebula{position:absolute;right:-3vw;top:50%;width:min(52vw,680px);aspect-ratio:1;transform:translateY(-50%)}
 
 .portrait{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+.portrait.guitar{object-position:50% 14%}
+#tab-contact .list>div{grid-template-columns:6em minmax(0,1fr);gap:4px 20px}
 .bio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:start}
 
 .work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(28px,5vw,64px);margin-top:clamp(40px,5vw,60px);padding-top:26px;border-top:1px solid var(--ink)}
@@ -107,6 +109,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   #nebula{width:92vw;top:-12vw;right:-22vw;transform:none}
   .bio,.work,.kelly,.list>div{grid-template-columns:minmax(0,1fr)}
   .row{flex-direction:column}
+  #tab-contact .list>div{grid-template-columns:minmax(0,1fr)}
   .bars>div{grid-template-columns:minmax(0,1fr) 3.4em;gap:2px 12px}
   .bars span{grid-column:1/-1}
   .row figure{flex:none!important}
@@ -382,14 +385,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <section class="page" id="contact" tabindex="-1" aria-label="Contact">
   <div class="in">
-    <h1>Contact</h1>
-    <p class="opening">I’m happy to talk about finance, engineering or research. Email is the best way to reach me.</p>
-    <dl class="list">
-      <div><dt>Email</dt><dd><a href="mailto:swwhang@wharton.upenn.edu">swwhang@wharton.upenn.edu</a></dd></div>
-      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sunwoowhang">linkedin.com/in/sunwoowhang</a></dd></div>
-      <div><dt>GitHub</dt><dd><a href="https://github.com/sunwoowhang">github.com/sunwoowhang</a></dd></div>
-      <div><dt>Based in</dt><dd>Philadelphia</dd></div>
-    </dl>
+    <div class="bio">
+      <div>
+        <h1>Contact</h1>
+        <p class="opening">I’m happy to talk about finance, engineering or research. Email is the best way to reach me.</p>
+        <dl class="list">
+          <div><dt>Email</dt><dd><a href="mailto:swwhang@wharton.upenn.edu">swwhang@wharton.upenn.edu</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sunwoowhang">linkedin.com/in/sunwoowhang</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/sunwoowhang">github.com/sunwoowhang</a></dd></div>
+          <div><dt>Based in</dt><dd>Philadelphia</dd></div>
+        </dl>
+      </div>
+      <img class="portrait guitar" src="images/sunwoo-guitar.jpg" width="1000" height="1500" alt="Sunwoo playing a pale green electric guitar against a dark background">
+    </div>
   </div>
 </section>
 
